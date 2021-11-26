@@ -163,7 +163,7 @@ Used to return the list of diagnoses.
 | ----- | -------- | ----------- |
 | name | yes | The name of value set. For example: `/api/code-values?name=ICD-10` |
 
-### Response
+#### Response
 
 Returns the list of values from the value set.
 
@@ -182,4 +182,69 @@ Returns the list of values from the value set.
         "description": "Incidunt ab rem illo cumque quod."
     }
 ]
+```
+
+### Tasks
+
+Tasks are stored in the internal database then synchronized with FHIR `Task` resources.
+
+#### Data structure
+
+| JSON param | Description |
+| ----- | ----------- |
+| id | It's internal id (not FHIR) |
+| name | Task name/description |
+| status | Task status. Could contain two values: in-progress, completed |
+| sort_order | The sort order of task. Lower value = higher priority |
+
+`GET /api/tasks`
+
+No params.
+
+`POST /api/tasks`
+
+#### Request
+
+```json
+{
+    "name":"Task test",
+    "status":"in-progress"
+}
+```
+
+#### Response
+
+```json
+{
+    "id": 193,
+    "name": "Task test",
+    "status": "in-progress",
+    "sort_order": 1,
+    "updated_at": "2021-11-26T19:57:58.000000Z",
+    "created_at": "2021-11-26T19:57:58.000000Z"
+}
+```
+
+`PUT /api/tasks`
+
+#### Request
+
+```json
+{
+    "name":"Task test",
+    "status":"in-progress"
+}
+```
+
+#### Response
+
+```json
+{
+    "id": 193,
+    "name": "Task test",
+    "status": "in-progress",
+    "sort_order": 1,
+    "updated_at": "2021-11-26T19:57:58.000000Z",
+    "created_at": "2021-11-26T19:57:58.000000Z"
+}
 ```
