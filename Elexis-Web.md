@@ -248,3 +248,156 @@ No params.
     "created_at": "2021-11-26T19:57:58.000000Z"
 }
 ```
+
+### Contact Book
+
+[Role relationships visualization](https://drive.google.com/file/d/1GA-2zVLpAXxziPl2CnQv6M90l7D9hw-h/view?usp=sharing)
+
+All contacts can be stored in [Person](https://hl7.org/fhir/person.html) or [Organization](https://hl7.org/fhir/person.html) resource
+depending on selected roles for the contact. If contact doesn't have any role, it will be stored in [Person](https://hl7.org/fhir/person.html) resource 
+
+Currently, **Alexis Web** has the following roles: Organization, Labor, Person, Patient, User, Mandator.
+
+Roles are separated in two groups which is independent of each-other:
+- Organization - used for organizations(laboratories, insurance companies, etc.).
+- Person - for patients, mandators, etc.
+
+When contact are about to be fetched, updated or created, the request for these operations are the same as the requests to 
+[Person](https://hl7.org/fhir/person.html) or [Organization](https://hl7.org/fhir/person.html) resources except the request
+should also have `resourceTypes` param which is non-FHIR related and used to store this data in internal database, 
+this param contains an array of roles for the specified contact.
+
+`GET /api/contact-book/:type`
+
+Allowed values for type param: organization, person
+
+`POST /api/contact-book`
+
+`resourceTypes` is not FHIR param and used by API to decide which resource must be created.
+
+##### For person
+```json
+{
+    "resourceTypes": ["Person", "Patient", "User", "Mandator"],
+    "active": true,
+    "name": [
+        {
+            "use": "official",
+            "text": "Eve Everywoman",
+            "family": "Everywoman",
+            "given": [
+                "Eve"
+            ]
+        }
+    ],
+    "telecom": [
+        {
+            "system": "phone",
+            "value": "555-555-2003",
+            "use": "mobile"
+        },
+        {
+            "system": "fax",
+            "value": "555-555-2003",
+            "use": "work"
+        },
+        {
+            "system": "phone",
+            "value": "555-555-2003",
+            "use": "home"
+        },
+        {
+            "system": "email",
+            "value": "555-555-2003"
+        }
+    ],
+    "gender": "female",
+    "birthDate": "1973-05-31",
+    "address": [
+        {
+            "use": "home",
+            "line": [
+                "2222 Home Street"
+            ]
+        }
+    ],
+  "maritalStatus": {
+    "coding": [
+      {
+        "system": "https://terminology.hl7.org/2.1.0/CodeSystem-v3-MaritalStatus.html",
+        "code": "S",
+        "display": "Never Married"
+      }
+    ]
+  },
+  "link": {
+    "other": {
+      "reference": "Patient/123"
+    }
+  }
+}
+```
+
+#### For organization
+
+```json
+{
+    "resourceTypes": ["Organization", "Labor"],
+    "active": true,
+    "name": "Bezeichnung or Laborleiter",
+    "telecom": [
+        {
+            "system": "phone",
+            "value": "Telefon",
+            "use": "work"
+        },
+        {
+            "system": "fax",
+            "value": "Fax",
+            "use": "work"
+        },
+        {
+            "system": "email",
+            "value": "E-Mail",
+            "use": "work"
+        }
+    ],
+    "address": [
+        {
+            "postalCode": "Plz",
+            "city": "Ort",
+            "line": [
+                "Strasse"
+            ]
+        }
+    ],
+    "contact": [
+        {
+            "name": [
+              {
+                "use": "official",
+                "text": "Eve Everywoman",
+                "family": "Everywoman",
+                "given": [
+                  "Eve"
+                ]
+              }
+            ]
+        }
+    ]
+}
+```
+
+`PUT /api/contact-book/{id}`
+
+The request object is the same as in POST request.
+If a child role(related to Organization or Person) of the existing contact has been deleted 
+a FHIR Resource related to this role won't be deleted, instead it will be set as inactive by setting `active` param to `false`.
+
+`DELETE /api/contact-book/{id}`
+
+Deletes person/organization from contact book.
+
+### Notes
+
+- maritalStatus must have codes from this codesystem https://terminology.hl7.org/2.1.0/CodeSystem-v3-MaritalStatus.html
