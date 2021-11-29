@@ -44,7 +44,7 @@ Returns the Task resource.
 
 `POST /api/fhir/task`
 
-Creates Task resource. Specification: https://hl7.org/fhir/task.html
+Creates a Task resource. Specification: https://hl7.org/fhir/task.html
 
 ###### Request example:
 
@@ -256,9 +256,9 @@ No params.
 All contacts can be stored in [Person](https://hl7.org/fhir/person.html) or [Organization](https://hl7.org/fhir/person.html) resource
 depending on selected roles for the contact. If contact doesn't have any role, it will be stored in [Person](https://hl7.org/fhir/person.html) resource 
 
-Currently, **Alexis Web** has the following roles: Organization, Labor, Person, Patient, User, Mandator.
+Currently, **Elexis Web** has the following roles: Organization, Labor, Person, Patient, User, Mandator.
 
-Roles are separated in two groups which is independent of each-other:
+Roles are separated into two groups that are independent of each other:
 - Organization - used for organizations(laboratories, insurance companies, etc.).
 - Person - for patients, mandators, etc.
 
@@ -392,7 +392,7 @@ Allowed values for type param: organization, person
 
 The request object is the same as in POST request.
 If a child role(related to Organization or Person) of the existing contact has been deleted 
-a FHIR Resource related to this role won't be deleted, instead it will be set as inactive by setting `active` param to `false`.
+an FHIR Resource related to this role won't be deleted instead, it will be set as inactive by setting `active` param to `false`.
 
 `DELETE /api/contact-book/{id}`
 
